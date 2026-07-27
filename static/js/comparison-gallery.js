@@ -12,7 +12,7 @@ const demoMeshMetrics = window.MULTIPART_TEXTURE_MESH_METRICS || { objects: {} }
 const inputVariantKeys = new Set(["raw", "target"]);
 // Keep generated preview URLs in sync with gallery releases so browsers and
 // reverse proxies do not retain previews from an older asset layout.
-const imageAssetVersion = "20260723a";
+const imageAssetVersion = "20260723b";
 const galleryConfig = {
     groups: {
         multipart: {
