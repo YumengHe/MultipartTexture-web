@@ -132,123 +132,73 @@
           <div class="pl">
 
             <h3>1. Task definition</h3>
-            <p class="pl-lead">Given one reference image and a user-provided, untextured multipart mesh (and optionally its URDF), produce a separate PBR texture for every part, while leaving the geometry and structure exactly as they were.</p>
-            <div class="pl-formula">
-              $$(I_{\text{ref}},\; \{M_i\}_{i=1}^N\,[,\; \mathcal{K}]) \;\longrightarrow\; \{T_i\}_{i=1}^N,\qquad T_i = (\mathbf{a}_i,\, \rho_i,\, \mu_i)$$
-            </div>
+            <p class="pl-lead">One reference image + a user-given untextured multipart mesh (+ optional URDF) &rarr; a separate PBR texture for every part, with geometry and structure left exactly as given.</p>
+            <div class="pl-formula">$$(I_{\text{ref}},\; \{M_i\}_{i=1}^N\,[,\; \mathcal{K}]) \;\longrightarrow\; \{T_i\}_{i=1}^N,\qquad T_i = (\mathbf{a}_i,\, \rho_i,\, \mu_i)$$</div>
             <div class="pl-task">
-              <div class="pl-card in">
-                <h4>Input</h4>
-                <ul>
-                  <li><b>Reference image</b> \(I_{\text{ref}}\)<br><small>One image, object in its initial pose \(q_{\text{ref}} = q_0\); camera known or aligned during preprocessing.</small></li>
-                  <li><b>Multipart mesh</b> \(\{M_i\}_{i=1}^N\)<br><small>User-given untextured triangle meshes, one per part: \(M_i = (V_i, F_i)\).</small></li>
-                  <li><b>URDF</b> \(\mathcal{K}\) <small>(optional)</small><br><small>Joint types, axes, limits, parent–child hierarchy.</small></li>
-                </ul>
-              </div>
-              <div class="pl-card out">
-                <h4>Output</h4>
-                <ul>
-                  <li><b>Per-part PBR maps</b> \(T_i = (\mathbf{a}_i, \rho_i, \mu_i)\)<br><small>One glTF 2.0 set per part: albedo \(\mathbf{a}\), roughness \(\rho\), metallic \(\mu\). No normal or displacement maps.</small></li>
-                  <li><b>Part-local UV</b><br><small>Each set lives in its own part's UV space; no texture atlas is shared across parts.</small></li>
-                </ul>
-              </div>
-              <div class="pl-card keep">
-                <h4>Must not change</h4>
-                <ul>
-                  <li><b>Geometry &amp; topology</b><br><small>Vertices \(V_i\) and faces \(F_i\) stay as given: no remeshing, no reconstruction.</small></li>
-                  <li><b>Part hierarchy</b><br><small>Same number of parts, same boundaries, same hierarchy: no merging, no re-segmentation.</small></li>
-                  <li><b>Kinematics</b><br><small>With a URDF, joint axes, limits and parent–child links are untouched.</small></li>
-                  <li><b>UV</b><br><small>Valid input UVs are kept; otherwise each part is unwrapped on its own with <code>xatlas</code>, without moving any vertex.</small></li>
-                </ul>
-              </div>
+              <div class="pl-card in"><h4>Input</h4><dl>
+                <dt>Reference image \(I_{\text{ref}}\)</dt><dd>Object in its initial pose \(q_0\); camera known or aligned in preprocessing.</dd>
+                <dt>Multipart mesh \(\{M_i\}_{i=1}^N\)</dt><dd>Untextured triangle mesh per part, \(M_i = (V_i, F_i)\).</dd>
+                <dt>URDF \(\mathcal{K}\) <small>(optional)</small></dt><dd>Joint types, axes, limits, parent–child hierarchy.</dd>
+              </dl></div>
+              <div class="pl-card out"><h4>Output</h4><dl>
+                <dt>Per-part PBR maps \(T_i\)</dt><dd>One glTF 2.0 set per part: albedo \(\mathbf{a}\), roughness \(\rho\), metallic \(\mu\). No normal / displacement.</dd>
+                <dt>Part-local UV</dt><dd>Each set lives in its own part's UV space; nothing is shared across parts.</dd>
+              </dl></div>
+              <div class="pl-card keep"><h4>Must not change</h4><dl>
+                <dt>Geometry &amp; topology</dt><dd>\(V_i\), \(F_i\) untouched: no remeshing, no reconstruction.</dd>
+                <dt>Part hierarchy</dt><dd>Same parts, boundaries and hierarchy: no merging, no re-segmentation.</dd>
+                <dt>Kinematics</dt><dd>URDF joint axes, limits and links unchanged.</dd>
+                <dt>UV</dt><dd>Valid input UVs kept; otherwise <code>xatlas</code> per part, vertices never move.</dd>
+              </dl></div>
             </div>
 
             <h3>2. Pipeline</h3>
-            <p class="pl-lead">Read top to bottom. Each row is one step: what it is, what it takes, what it produces. The colour says who does the work.</p>
             <div class="pl-legend">
-              <span class="k-std">Standard processing</span>
-              <span class="k-frz">Frozen off-the-shelf model (no training)</span>
-              <span class="k-ours">Our contribution</span>
-              <span class="k-opt">Optional module B</span>
+              <span><i class="sw std"></i>Standard processing</span>
+              <span><i class="sw frz"></i>Frozen off-the-shelf model</span>
+              <span><i class="sw ours"></i>Our contribution</span>
+              <span><i class="sw opt"></i>Optional module B</span>
+              <span>Arrows = data flow · <span class="chip-demo">&rarr; X</span> = what the step outputs</span>
             </div>
 
-            <div class="pl-flow">
-              <div class="pl-head">Step</div><div class="pl-head">Takes</div><div class="pl-head">Produces</div>
-
-              <div class="pl-branch main"><b>A · Main pipeline</b> — runs on every object, training-free.</div>
-
-              <div class="pl-step std">
-                <div class="pl-name"><b>① Prepare data</b>Merge the parts at \(q_0\), unwrap UVs, compute what the camera sees.<br><span class="pl-tag">Standard</span></div>
-                <div class="pl-io take">\(I_{\text{ref}}\), \(\{M_i\}\), optional \(\mathcal{K}\), <code>camera.json</code></div>
-                <div class="pl-io make">Merged mesh \(M_{\text{merged}}\) + <code>part_mapping.json</code>; per-part UVs; per-part visibility masks and ratios in the input view</div>
-              </div>
-              <div class="pl-arrow">↓</div>
-
-              <div class="pl-step frz">
-                <div class="pl-name"><b>② Global texturing</b>Run the frozen texture prior once on the whole object.<br><span class="pl-tag">Frozen · TRELLIS.2</span></div>
-                <div class="pl-io take">\(I_{\text{ref}}\), \(M_{\text{merged}}\)</div>
-                <div class="pl-io make">Internal 3D PBR voxel field \(F_{\text{global}}\) <small>(its single-mesh output is not used)</small></div>
-              </div>
-              <div class="pl-arrow">↓</div>
-
-              <div class="pl-step std">
-                <div class="pl-name"><b>③ Per-part bake</b>Sample the global field on each part's own surface.<br><span class="pl-tag">Standard</span></div>
-                <div class="pl-io take">\(F_{\text{global}}\), each \(M_i\) with its UV</div>
-                <div class="pl-io make">\(T_i^{\text{global}}\): per-part PBR maps with per-texel visibility and confidence</div>
-              </div>
-              <div class="pl-arrow">↓</div>
-
-              <div class="pl-step frz">
-                <div class="pl-name"><b>④ Local refinement</b>Re-texture each part from its own image crop to recover small details.<br><span class="pl-tag">Frozen texture model</span></div>
-                <div class="pl-io take">\(M_i\), part crop \(I_i\) (from the visibility mask), \(I_{\text{ref}}\)</div>
-                <div class="pl-io make">\(T_i^{\text{local}} = G_{\text{frozen}}(M_i, I_i, I_{\text{ref}})\)</div>
-              </div>
-              <div class="pl-arrow">↓</div>
-
-              <div class="pl-step ours">
-                <div class="pl-name"><b>⑤ Part / material graph</b>Decide which parts must look alike and which must stay apart.<br><span class="pl-tag">Ours</span></div>
-                <div class="pl-io take">\(\{M_i\}\), \(I_{\text{ref}}\), rules + VLM labels</div>
-                <div class="pl-io make">Graph \(\mathcal{G}\): same-material groups, repeated / symmetric parts, adjacent parts</div>
-              </div>
-              <div class="pl-arrow">↓</div>
-
-              <div class="pl-step ours">
-                <div class="pl-name"><b>⑥ Fuse</b>Combine global and local per part, per channel, guided by the graph.<br><span class="pl-tag">Ours</span></div>
-                <div class="pl-io take">\(T_i^{\text{global}}\), \(T_i^{\text{local}}\), visibility, \(\mathcal{G}\)</div>
-                <div class="pl-io make">Final \(T_i = (\mathbf{a}_i, \rho_i, \mu_i)\) per part. Low frequency from global, high frequency from local; albedo leans on image detail, metallic / roughness lean on the part's material group</div>
-              </div>
-
-              <div class="pl-branch"><b>B · Optional</b> — only when the URDF has movable parts (drawers, doors). Adds texture for surfaces that the input image cannot see because the part is closed.</div>
-
-              <div class="pl-step opt">
-                <div class="pl-name"><b>⑦ Open the joints</b>Pose the mesh with forward kinematics.<br><span class="pl-tag">Optional B</span></div>
-                <div class="pl-io take">Result of A \(T^{(0)}\), \(\mathcal{K}\)</div>
-                <div class="pl-io make">\(M(q_k) = \mathrm{FK}(M, q_k)\) for \(q_0\) closed, \(q_1\) half open, \(q_2\) open; the newly exposed surfaces</div>
-              </div>
-              <div class="pl-arrow">↓</div>
-
-              <div class="pl-step opt">
-                <div class="pl-name"><b>⑧ Complete &amp; fuse states</b>Texture the exposed surfaces, map them back, fuse across states.<br><span class="pl-tag">Optional B</span></div>
-                <div class="pl-io take">\(M(q_k)\), frozen editing / texturing model</div>
-                <div class="pl-io make">Updated \(T_i\) that look complete in every joint state:
-                  $$T_i = \arg\min_T \sum_k w_{ik}\,\big\lVert T - \Pi_i\big(T_i^{(q_k)}\big)\big\rVert_1 + \lambda_{\text{seam}}\mathcal{L}_{\text{seam}} + \lambda_{\text{mat}}\mathcal{L}_{\text{mat}}$$
-                  <small>\(\Pi_i\): map into part \(i\)'s UV; \(w_{ik}\): observed regions weigh more than generated ones.</small></div>
-              </div>
+            <div class="pf">
+              <div class="nd io in"><b>Input</b><ul><li>image \(I_{\text{ref}}\)</li><li>parts \(\{M_i\}\)</li><li>URDF \(\mathcal{K}\) (opt.)</li></ul></div>
+              <div class="ar a1"></div>
+              <div class="nd std prep"><b>① Prepare</b><span>Merge parts at \(q_0\), unwrap UVs, find what the camera sees</span><em class="o">\(M_{\text{merged}}\), visibility</em></div>
+              <div class="fan fo"><i></i><i></i><i></i></div>
+              <div class="nd frz glb"><b>② Global texturing</b><span>Frozen TRELLIS.2, whole object once</span><em class="o">\(F_{\text{global}}\)</em></div>
+              <div class="ar a2"></div>
+              <div class="nd std bake"><b>③ Per-part bake</b><span>Sample \(F_{\text{global}}\) on each \(M_i\)</span><em class="o">\(T_i^{\text{global}}\)</em></div>
+              <div class="nd frz loc"><b>④ Local refinement <span class="par">· parallel</span></b><span>Frozen texture model on each part's image crop \(I_i\) &mdash; recovers small details</span><em class="o">\(T_i^{\text{local}}\)</em></div>
+              <div class="nd ours grf"><b>⑤ Part / material graph <span class="par">· parallel</span></b><span>Rules + VLM: same-material groups, repeated / symmetric parts, neighbours</span><em class="o">\(\mathcal{G}\)</em></div>
+              <div class="fan fi"><i></i><i></i><i></i><span class="head"></span></div>
+              <div class="nd ours fuse"><b>⑥ Fuse</b><span>Per part, per channel: low freq. from global, high freq. from local, weighted by visibility, constrained by \(\mathcal{G}\) (objective below)</span><em class="o">\(T_i\)</em></div>
+              <div class="ar a3"></div>
+              <div class="nd io out"><b>Output</b><span>\(\{T_i\}\): albedo, roughness, metallic per part, in part-local UV</span></div>
             </div>
 
-            <h3>3. What the fusion optimizes</h3>
-            <p class="pl-lead">Step ⑥ is a test-time optimization; nothing is trained. Each term protects one property of the output.</p>
-            <div class="pl-formula">
-              $$\mathcal{L} = \lambda_1\mathcal{L}_{\text{input}} + \lambda_2\mathcal{L}_{\text{prior}} + \lambda_3\mathcal{L}_{\text{material}} + \lambda_4\mathcal{L}_{\text{seam}} + \lambda_5\mathcal{L}_{\text{repeat}}$$
+            <div class="pb">
+              <div class="pb-tag"><b>B · optional</b> &mdash; only if the URDF has movable parts (drawers, doors): texture the surfaces that are hidden while the part is closed.</div>
+              <div class="nd io"><b>From A</b><span>\(\{T_i\}\) at \(q_0\), \(\mathcal{K}\)</span></div>
+              <div class="ar"></div>
+              <div class="nd opt"><b>⑦ Open the joints</b><span>FK to \(q_1\) half open, \(q_2\) open</span><em class="o">newly exposed surfaces</em></div>
+              <div class="ar"></div>
+              <div class="nd opt"><b>⑧ Complete &amp; fuse states</b><span>Frozen model fills exposed areas; map back with \(\Pi_i\); observed areas weigh more than generated ones</span><em class="o">\(T_i = \arg\min_T \sum_k w_{ik}\lVert T - \Pi_i(T_i^{(q_k)})\rVert_1 + \dots\)</em></div>
+              <div class="ar"></div>
+              <div class="nd io"><b>Output</b><span>\(\{T_i\}\) complete in every joint state</span></div>
             </div>
+
+            <h3>3. What ⑥ Fuse optimizes</h3>
+            <p class="pl-lead">A test-time objective; nothing is trained. Each term protects one property of the output.</p>
+            <div class="pl-formula">$$\mathcal{L} = \lambda_1\mathcal{L}_{\text{input}} + \lambda_2\mathcal{L}_{\text{prior}} + \lambda_3\mathcal{L}_{\text{material}} + \lambda_4\mathcal{L}_{\text{seam}} + \lambda_5\mathcal{L}_{\text{repeat}}$$</div>
             <table class="pl-obj">
-              <tr><td>Input view</td><td>\(\lVert \hat I - I \rVert_1 + \lambda_{\text{lpips}}\,\mathrm{LPIPS}(\hat I, I)\)</td><td>Re-rendered input view matches the image, so visible regions stay faithful.</td><td class="pl-w">\(\lambda_1 = 1.0\)</td></tr>
-              <tr><td>Prior</td><td>\(\sum_{i,k} w_{ik}\,\lVert \hat C_i(x_{ik}) - C_i^{\text{prior}}(x_{ik}) \rVert_1\)</td><td>Unseen regions stay close to the frozen models' predictions (global, local, B); \(w\) set by visibility.</td><td class="pl-w">\(\lambda_2 = 0.5\)</td></tr>
-              <tr><td>Material</td><td>\(\sum_{(i,j)\in\mathcal{G}_{\text{mat}}} \lVert \mu(T_i) - \mu(T_j) \rVert_1\)</td><td>Only parts in the same material group are pulled together (wooden drawer ≠ metal handle).</td><td class="pl-w">\(\lambda_3 = 0.2\)</td></tr>
-              <tr><td>Seam</td><td>\(\sum_{(p,q)\in B} g_{pq}\,\lVert \hat C(p) - \hat C(q) \rVert_1\)</td><td>Colour is continuous across part boundaries that should look continuous.</td><td class="pl-w">\(\lambda_4 = 0.2\)</td></tr>
+              <tr><td>Input view</td><td>\(\lVert \hat I - I \rVert_1 + \lambda_{\text{lpips}}\,\mathrm{LPIPS}(\hat I, I)\)</td><td>Re-rendered input view matches the image: visible regions stay faithful.</td><td class="pl-w">\(\lambda_1 = 1.0\)</td></tr>
+              <tr><td>Prior</td><td>\(\sum_{i,k} w_{ik}\,\lVert \hat C_i(x_{ik}) - C_i^{\text{prior}}(x_{ik}) \rVert_1\)</td><td>Unseen regions stay close to the frozen models' predictions; \(w\) from visibility.</td><td class="pl-w">\(\lambda_2 = 0.5\)</td></tr>
+              <tr><td>Material</td><td>\(\sum_{(i,j)\in\mathcal{G}_{\text{mat}}} \lVert \mu(T_i) - \mu(T_j) \rVert_1\)</td><td>Only same-material parts are pulled together (wooden drawer &ne; metal handle).</td><td class="pl-w">\(\lambda_3 = 0.2\)</td></tr>
+              <tr><td>Seam</td><td>\(\sum_{(p,q)\in B} g_{pq}\,\lVert \hat C(p) - \hat C(q) \rVert_1\)</td><td>Colour stays continuous across part boundaries that should look continuous.</td><td class="pl-w">\(\lambda_4 = 0.2\)</td></tr>
               <tr><td>Repeat</td><td>\(\sum_{(i,j)\in R} \lVert \phi(T_i) - \phi(T_j) \rVert_2\)</td><td>Repeated or symmetric parts keep the same texture style.</td><td class="pl-w">\(\lambda_5 = 0.2\)</td></tr>
             </table>
-            <p class="pl-lead" style="margin-top:0.5rem"><small>Weights are initial MVP values and will be tuned.</small></p>
+            <p class="pl-note">Weights are initial MVP values and will be tuned.</p>
           </div>
           <div class="content has-text-justified">
             <p>
