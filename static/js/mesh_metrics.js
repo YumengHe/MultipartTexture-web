@@ -11,13 +11,14 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
     "trellis2",
     "unitex",
     "lumitex",
-    "texgen"
+    "texgen",
+    "miku"
   ],
   "summary": {
     "objectCount": 24,
-    "availableMeshCount": 210,
-    "watertightCount": 92,
-    "notWatertightCount": 118,
+    "availableMeshCount": 221,
+    "watertightCount": 94,
+    "notWatertightCount": 127,
     "undeterminedCount": 0
   },
   "objects": {
@@ -98,6 +99,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "vertices": 818271,
         "watertight": false,
         "inferenceTimeSeconds": 311.9324731826782,
+        "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 26987,
+        "faces": 27659,
+        "uniqueVertices": 15678,
+        "watertight": false,
+        "inferenceTimeSeconds": 54.82411151495762,
         "resultStatus": "succeeded"
       }
     },
@@ -307,6 +318,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "watertight": false,
         "inferenceTimeSeconds": 231.12516522407532,
         "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 233993,
+        "faces": 197460,
+        "uniqueVertices": 97364,
+        "watertight": false,
+        "inferenceTimeSeconds": 60.402199042961,
+        "resultStatus": "succeeded"
       }
     },
     "brutalist_building": {
@@ -386,6 +407,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "vertices": 773460,
         "watertight": false,
         "inferenceTimeSeconds": 322.7078318595886,
+        "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 109313,
+        "faces": 108368,
+        "uniqueVertices": 63355,
+        "watertight": false,
+        "inferenceTimeSeconds": 68.58532449207269,
         "resultStatus": "succeeded"
       }
     },
@@ -541,6 +572,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "watertight": false,
         "inferenceTimeSeconds": 214.45720410346985,
         "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 350209,
+        "faces": 398065,
+        "uniqueVertices": 198831,
+        "watertight": false,
+        "inferenceTimeSeconds": 33.21450532088056,
+        "resultStatus": "succeeded"
       }
     },
     "cube": {
@@ -695,6 +736,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "watertight": false,
         "inferenceTimeSeconds": 340.74972462654114,
         "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 5102,
+        "faces": 5184,
+        "uniqueVertices": 2986,
+        "watertight": false,
+        "inferenceTimeSeconds": 65.6074253860861,
+        "resultStatus": "succeeded"
       }
     },
     "drill_press": {
@@ -774,6 +825,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "vertices": 746100,
         "watertight": false,
         "inferenceTimeSeconds": 502.43048644065857,
+        "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 58096,
+        "faces": 58526,
+        "uniqueVertices": 31029,
+        "watertight": false,
+        "inferenceTimeSeconds": 56.170114662032574,
         "resultStatus": "succeeded"
       }
     },
@@ -1077,6 +1138,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "watertight": false,
         "inferenceTimeSeconds": 213.1096053123474,
         "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 56074,
+        "faces": 73604,
+        "uniqueVertices": 37016,
+        "watertight": false,
+        "inferenceTimeSeconds": 51.090621371986344,
+        "resultStatus": "succeeded"
       }
     },
     "rubber_duck_toy": {
@@ -1284,6 +1355,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "vertices": 640013,
         "watertight": false,
         "inferenceTimeSeconds": 129.3073501586914,
+        "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 3223,
+        "faces": 4316,
+        "uniqueVertices": 2178,
+        "watertight": false,
+        "inferenceTimeSeconds": 67.62967307982035,
         "resultStatus": "succeeded"
       }
     },
@@ -1527,6 +1608,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "watertight": false,
         "inferenceTimeSeconds": 249.78042006492615,
         "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 5378,
+        "faces": 6301,
+        "uniqueVertices": 3261,
+        "watertight": false,
+        "inferenceTimeSeconds": 66.65729918703437,
+        "resultStatus": "succeeded"
       }
     },
     "wet_floor_sign": {
@@ -1681,6 +1772,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "watertight": false,
         "inferenceTimeSeconds": 432.9317784309387,
         "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 15528,
+        "faces": 5204,
+        "uniqueVertices": 2618,
+        "watertight": true,
+        "inferenceTimeSeconds": 50.58271141699515,
+        "resultStatus": "succeeded"
       }
     },
     "blocks_toy": {
@@ -1760,6 +1861,16 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "vertices": 789805,
         "watertight": false,
         "inferenceTimeSeconds": 293.2755992412567,
+        "resultStatus": "succeeded"
+      },
+      "miku": {
+        "available": true,
+        "parts": 1,
+        "vertices": 26114,
+        "faces": 24060,
+        "uniqueVertices": 12344,
+        "watertight": true,
+        "inferenceTimeSeconds": 48.89086718996987,
         "resultStatus": "succeeded"
       }
     }
