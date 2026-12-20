@@ -12,11 +12,13 @@ const demoMeshMetrics = window.MULTIPART_TEXTURE_MESH_METRICS || { objects: {} }
 const inputVariantKeys = new Set(["raw", "target"]);
 // Keep generated preview URLs in sync with gallery releases so browsers and
 // reverse proxies do not retain previews from an older asset layout.
-const imageAssetVersion = "20260723b";
+const imageAssetVersion = "20261220a";
 const galleryConfig = {
     groups: {
         multipart: {
             baseFolder: "comparison_multipart",
+            // Methods run only on the multipart set, appended after the shared columns.
+            extraColumns: ["miku"],
             objects: ["cello", "shiba", "water_manhole_cover", "bridge_venetian", "brutalist_building", "CoffeeCart", "drill_press", "robot_arm", "drawer", "block_person", "blocks_toy"]
         },
         singlepart: {
@@ -47,7 +49,8 @@ const galleryConfig = {
         trellis2: "Trellis 2.1",
         unitex: "UniTex",
         lumitex: "LumiTex",
-        texgen: "TexGen"
+        texgen: "TexGen",
+        miku: "MIKU"
     }
 };
 let demoColumns = [];
@@ -486,8 +489,9 @@ async function loadGallery() {
             multipart = inferredGroups.multipart;
             singlepart = inferredGroups.singlepart;
         }
-        renderGallery('video-items-multipart', multipart.objects, multipart.baseFolder);
-        renderGallery('video-items-singlepart', singlepart.objects, singlepart.baseFolder);
+        const groupColumns = group => demoColumns.concat(columnsFromVariants(group.extraColumns));
+        renderGallery('video-items-multipart', multipart.objects, multipart.baseFolder, groupColumns(multipart));
+        renderGallery('video-items-singlepart', singlepart.objects, singlepart.baseFolder, groupColumns(singlepart));
         // Restore the user's saved sidebar choice and apply it to all galleries.
         applySidebarState(readSidebarPref());
     } catch (error) {
