@@ -12,13 +12,15 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
     "unitex",
     "lumitex",
     "texgen",
-    "miku"
+    "miku",
+    "trellis2_merged",
+    "trellis2_independent"
   ],
   "summary": {
     "objectCount": 24,
-    "availableMeshCount": 221,
-    "watertightCount": 94,
-    "notWatertightCount": 127,
+    "availableMeshCount": 243,
+    "watertightCount": 98,
+    "notWatertightCount": 145,
     "undeterminedCount": 0
   },
   "objects": {
@@ -108,7 +110,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 27659,
         "uniqueVertices": 15678,
         "watertight": false,
-        "inferenceTimeSeconds": 54.82411151495762,
+        "inferenceTimeSeconds": 164.89075751695782,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 3,
+        "vertices": 26432,
+        "faces": 27659,
+        "uniqueVertices": 15678,
+        "watertight": false,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 3,
+        "vertices": 26432,
+        "faces": 27659,
+        "uniqueVertices": 15678,
+        "watertight": false,
         "resultStatus": "succeeded"
       }
     },
@@ -326,7 +346,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 197460,
         "uniqueVertices": 97364,
         "watertight": false,
-        "inferenceTimeSeconds": 60.402199042961,
+        "inferenceTimeSeconds": 163.6664365758188,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 4,
+        "vertices": 245926,
+        "faces": 197460,
+        "uniqueVertices": 97364,
+        "watertight": false,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 4,
+        "vertices": 245926,
+        "faces": 197460,
+        "uniqueVertices": 97364,
+        "watertight": false,
         "resultStatus": "succeeded"
       }
     },
@@ -416,7 +454,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 108368,
         "uniqueVertices": 63355,
         "watertight": false,
-        "inferenceTimeSeconds": 68.58532449207269,
+        "inferenceTimeSeconds": 189.63518438115716,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 8,
+        "vertices": 103611,
+        "faces": 108368,
+        "uniqueVertices": 63355,
+        "watertight": false,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 8,
+        "vertices": 103611,
+        "faces": 108368,
+        "uniqueVertices": 63355,
+        "watertight": false,
         "resultStatus": "succeeded"
       }
     },
@@ -580,7 +636,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 398065,
         "uniqueVertices": 198831,
         "watertight": false,
-        "inferenceTimeSeconds": 33.21450532088056,
+        "inferenceTimeSeconds": 85.2392592348624,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 11,
+        "vertices": 357353,
+        "faces": 398065,
+        "uniqueVertices": 198831,
+        "watertight": false,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 11,
+        "vertices": 357606,
+        "faces": 398065,
+        "uniqueVertices": 198831,
+        "watertight": false,
         "resultStatus": "succeeded"
       }
     },
@@ -744,7 +818,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 5184,
         "uniqueVertices": 2986,
         "watertight": false,
-        "inferenceTimeSeconds": 65.6074253860861,
+        "inferenceTimeSeconds": 154.54119755118154,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 7,
+        "vertices": 4948,
+        "faces": 5184,
+        "uniqueVertices": 2986,
+        "watertight": false,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 7,
+        "vertices": 4948,
+        "faces": 5184,
+        "uniqueVertices": 2986,
+        "watertight": false,
         "resultStatus": "succeeded"
       }
     },
@@ -834,7 +926,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 58526,
         "uniqueVertices": 31029,
         "watertight": false,
-        "inferenceTimeSeconds": 56.170114662032574,
+        "inferenceTimeSeconds": 150.51803576713428,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 13,
+        "vertices": 55649,
+        "faces": 58526,
+        "uniqueVertices": 31029,
+        "watertight": false,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 13,
+        "vertices": 55649,
+        "faces": 58526,
+        "uniqueVertices": 31029,
+        "watertight": false,
         "resultStatus": "succeeded"
       }
     },
@@ -1146,7 +1256,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 73604,
         "uniqueVertices": 37016,
         "watertight": false,
-        "inferenceTimeSeconds": 51.090621371986344,
+        "inferenceTimeSeconds": 164.45793915796094,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 40,
+        "vertices": 52320,
+        "faces": 73604,
+        "uniqueVertices": 37016,
+        "watertight": false,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 40,
+        "vertices": 52320,
+        "faces": 73604,
+        "uniqueVertices": 37016,
+        "watertight": false,
         "resultStatus": "succeeded"
       }
     },
@@ -1364,7 +1492,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 4316,
         "uniqueVertices": 2178,
         "watertight": false,
-        "inferenceTimeSeconds": 67.62967307982035,
+        "inferenceTimeSeconds": 234.46983848279342,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 3,
+        "vertices": 2693,
+        "faces": 4316,
+        "uniqueVertices": 2178,
+        "watertight": false,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 3,
+        "vertices": 2693,
+        "faces": 4316,
+        "uniqueVertices": 2178,
+        "watertight": false,
         "resultStatus": "succeeded"
       }
     },
@@ -1616,7 +1762,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 6301,
         "uniqueVertices": 3261,
         "watertight": false,
-        "inferenceTimeSeconds": 66.65729918703437,
+        "inferenceTimeSeconds": 154.65694362204522,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 2,
+        "vertices": 5141,
+        "faces": 6301,
+        "uniqueVertices": 3261,
+        "watertight": false,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 2,
+        "vertices": 5141,
+        "faces": 6301,
+        "uniqueVertices": 3261,
+        "watertight": false,
         "resultStatus": "succeeded"
       }
     },
@@ -1780,7 +1944,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 5204,
         "uniqueVertices": 2618,
         "watertight": true,
-        "inferenceTimeSeconds": 50.58271141699515,
+        "inferenceTimeSeconds": 153.43929656594992,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 8,
+        "vertices": 2958,
+        "faces": 5204,
+        "uniqueVertices": 2618,
+        "watertight": true,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 8,
+        "vertices": 2958,
+        "faces": 5204,
+        "uniqueVertices": 2618,
+        "watertight": true,
         "resultStatus": "succeeded"
       }
     },
@@ -1870,7 +2052,25 @@ window.MULTIPART_TEXTURE_MESH_METRICS = {
         "faces": 24060,
         "uniqueVertices": 12344,
         "watertight": true,
-        "inferenceTimeSeconds": 48.89086718996987,
+        "inferenceTimeSeconds": 180.23135074577294,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_merged": {
+        "available": true,
+        "parts": 157,
+        "vertices": 25844,
+        "faces": 24060,
+        "uniqueVertices": 12344,
+        "watertight": true,
+        "resultStatus": "succeeded"
+      },
+      "trellis2_independent": {
+        "available": true,
+        "parts": 157,
+        "vertices": 25844,
+        "faces": 24060,
+        "uniqueVertices": 12344,
+        "watertight": true,
         "resultStatus": "succeeded"
       }
     }

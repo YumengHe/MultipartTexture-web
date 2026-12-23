@@ -12,13 +12,13 @@ const demoMeshMetrics = window.MULTIPART_TEXTURE_MESH_METRICS || { objects: {} }
 const inputVariantKeys = new Set(["raw", "target"]);
 // Keep generated preview URLs in sync with gallery releases so browsers and
 // reverse proxies do not retain previews from an older asset layout.
-const imageAssetVersion = "20261220a";
+const imageAssetVersion = "20261223a";
 const galleryConfig = {
     groups: {
         multipart: {
             baseFolder: "comparison_multipart",
             // Methods run only on the multipart set, appended after the shared columns.
-            extraColumns: ["miku"],
+            extraColumns: ["miku", "trellis2_merged", "trellis2_independent"],
             objects: ["cello", "shiba", "water_manhole_cover", "bridge_venetian", "brutalist_building", "CoffeeCart", "drill_press", "robot_arm", "drawer", "block_person", "blocks_toy"]
         },
         singlepart: {
@@ -50,7 +50,9 @@ const galleryConfig = {
         unitex: "UniTex",
         lumitex: "LumiTex",
         texgen: "TexGen",
-        miku: "MIKU"
+        miku: "MIKU",
+        trellis2_merged: "Trellis 2 Merged + Per-part Bake",
+        trellis2_independent: "Trellis 2 Independent Parts"
     }
 };
 let demoColumns = [];
