@@ -12,11 +12,13 @@ const demoMeshMetrics = window.MULTIPART_TEXTURE_MESH_METRICS || { objects: {} }
 const inputVariantKeys = new Set(["raw", "target"]);
 // Keep generated preview URLs in sync with gallery releases so browsers and
 // reverse proxies do not retain previews from an older asset layout.
-const imageAssetVersion = "20261223a";
+const imageAssetVersion = "20261223b";
 const galleryConfig = {
     groups: {
         multipart: {
             baseFolder: "comparison_multipart",
+            // MaterialMVP uses Hunyuan 2.1 weights (merged into Hunyuan 2.1); TexGen input semantics mismatched.
+            excludeColumns: ["materialmvp", "texgen"],
             // Methods run only on the multipart set, appended after the shared columns.
             extraColumns: ["miku", "trellis2_merged", "trellis2_independent"],
             objects: ["cello", "shiba", "water_manhole_cover", "bridge_venetian", "brutalist_building", "CoffeeCart", "drill_press", "robot_arm", "drawer", "block_person", "blocks_toy"]
@@ -46,13 +48,13 @@ const galleryConfig = {
         hunyuan2_1: "Hunyuan2.1",
         meshy: "Meshy",
         pixal3d: "Pixal3D",
-        trellis2: "Trellis 2.1",
+        trellis2: "TRELLIS.2",
         unitex: "UniTex",
         lumitex: "LumiTex",
         texgen: "TexGen",
         miku: "MIKU",
-        trellis2_merged: "Trellis 2 Merged + Per-part Bake",
-        trellis2_independent: "Trellis 2 Independent Parts"
+        trellis2_merged: "TRELLIS.2 Merged + Per-part Bake",
+        trellis2_independent: "TRELLIS.2 Independent Parts"
     }
 };
 let demoColumns = [];
@@ -491,7 +493,10 @@ async function loadGallery() {
             multipart = inferredGroups.multipart;
             singlepart = inferredGroups.singlepart;
         }
-        const groupColumns = group => demoColumns.concat(columnsFromVariants(group.extraColumns));
+        const groupColumns = group => {
+            const excluded = new Set(group.excludeColumns || []);
+            return demoColumns.filter(col => !excluded.has(col.key)).concat(columnsFromVariants(group.extraColumns));
+        };
         renderGallery('video-items-multipart', multipart.objects, multipart.baseFolder, groupColumns(multipart));
         renderGallery('video-items-singlepart', singlepart.objects, singlepart.baseFolder, groupColumns(singlepart));
         // Restore the user's saved sidebar choice and apply it to all galleries.
